@@ -1,16 +1,25 @@
 package com.ajoy.spring_readit.controller;
 
+import com.ajoy.spring_readit.dto.UserRequestDto;
+import com.ajoy.spring_readit.dto.UserResponseDto;
+import com.ajoy.spring_readit.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("user/")
 public class UserController {
-    @GetMapping("/")
-    public ResponseEntity<String> foo() {
-        return new ResponseEntity<>("welcome", HttpStatus.OK);
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponseDto> login(@RequestBody UserRequestDto userRequestDto) {
+        UserResponseDto currentUser = userService.save(userRequestDto);
+
+        return new ResponseEntity<>(currentUser, HttpStatus.OK);
     }
 }
